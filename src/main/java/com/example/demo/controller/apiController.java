@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import java.util.List;
 
+import lombok.AllArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,14 +22,14 @@ import com.example.demo.service.userService;
 
 
 @RestController
-// @AllArgsConstructor
+@AllArgsConstructor
 @RequestMapping("/api/v1")
 public class apiController {
 
     private final userService userService;
-    public apiController(userService userService) {
-        this.userService = userService;
-    }
+//    public apiController(userService userService) {
+//        this.userService = userService;
+//    }
 
     @GetMapping("/users")
     public ResponseEntity<List<User>> getAllUsers() {

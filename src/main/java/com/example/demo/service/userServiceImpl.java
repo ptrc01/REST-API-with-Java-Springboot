@@ -2,24 +2,23 @@ package com.example.demo.service;
 
 import java.util.List;
 
+import com.example.demo.security.JwtUtil;
+import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import com.example.demo.entity.User;
 import com.example.demo.exception.badRequest;
 import com.example.demo.exception.dataNotFound;
 import com.example.demo.repo.userRepo;
 
-// import lombok.AllArgsConstructor;
-
 @Service
-// @AllArgsConstructor
+@AllArgsConstructor
 public class userServiceImpl implements userService {
 
     private final userRepo userRepo;
-    public userServiceImpl(userRepo userRepo) {
-        this.userRepo = userRepo;
-    }
-    
+    private final JwtUtil jwtutil;
+
     @Override
     public User createUser(User user) {
         if (user.getName() == null || user.getName().isBlank()) {
@@ -55,8 +54,8 @@ public class userServiceImpl implements userService {
         }
         existingUser.setAge(user.getAge());
 
-        if (user.getOcupation() != null && !user.getOcupation().isBlank()) {
-            existingUser.setOcupation(user.getOcupation());
+        if (user.getOccupation() != null && !user.getOccupation().isBlank()) {
+            existingUser.setOccupation(user.getOccupation());
         }
         
         return userRepo.save(existingUser);
@@ -68,6 +67,37 @@ public class userServiceImpl implements userService {
             .orElseThrow(() ->
                 new dataNotFound("User not found with ID: " + id));
         userRepo.delete(user);
+    }
+
+    @Override
+    public User register(User user) {
+        if(userRepo.findByEmail(user.getEmail()) != null ){
+            throw new badRequest("Email already registered!");
+        }
+
+        if(userRepo.findByUsername(user.getUsername()) != null) {
+            throw new badRequest("Username already taken");
+        }
+
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        user.setPassword(encoder.encode(user.getPassword()));
+        return userRepo.save(user);
+    }
+
+    @Override
+    public String login(String username, String password) {
+        User user = userRepo.findByUsername(username);
+
+        if (user == null){
+            throw new dataNotFound("User not found!");
+        }
+
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+
+        if (!encoder.matches( password, user.getPassword() ) ){
+            throw new badRequest("Invalid username or password");
+        }
+        return jwtutil.generateToken(username);
     }
 
 }

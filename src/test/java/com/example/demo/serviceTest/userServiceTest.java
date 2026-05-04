@@ -30,14 +30,14 @@ public class userServiceTest {
         User user = new User();
         user.setName("John Doe");
         user.setAge(30);
-        user.setOcupation("Developer");
+        user.setOccupation("Developer");
         
         when(userRepo.save(user)).thenReturn(user);
         User createdUser = userService.createUser(user);
 
         assertEquals("John Doe", createdUser.getName());
         assertEquals(30, createdUser.getAge());
-        assertEquals("Developer", createdUser.getOcupation());
+        assertEquals("Developer", createdUser.getOccupation());
     }
 
     @Test
@@ -53,13 +53,13 @@ public class userServiceTest {
         User existingUser = new User();
         existingUser.setName("John Doe");
         existingUser.setAge(30);
-        existingUser.setOcupation("Developer");
+        existingUser.setOccupation("Developer");
 
         User updatedUser = new User();
         updatedUser.setId(1L);
         updatedUser.setName("Jane Doe");
         updatedUser.setAge(28);
-        updatedUser.setOcupation("Designer");
+        updatedUser.setOccupation("Designer");
 
         when(userRepo.findById(1L)).thenReturn(java.util.Optional.of(existingUser));
         when(userRepo.save(existingUser)).thenReturn(updatedUser);
@@ -68,7 +68,7 @@ public class userServiceTest {
 
         assertEquals("Jane Doe", result.getName());
         assertEquals(28, result.getAge());
-        assertEquals("Designer", result.getOcupation());
+        assertEquals("Designer", result.getOccupation());
     }
 
     @Test
@@ -77,7 +77,7 @@ public class userServiceTest {
         updatedUser.setId(1L);
         updatedUser.setName("Jane Doe");
         updatedUser.setAge(28);
-        updatedUser.setOcupation("Designer");
+        updatedUser.setOccupation("Designer");
 
         when(userRepo.findById(1L)).thenReturn(java.util.Optional.empty());
         
@@ -90,12 +90,12 @@ public class userServiceTest {
         User existingUser = new User();
         existingUser.setName("John Doe");
         existingUser.setAge(30);
-        existingUser.setOcupation("Developer");
+        existingUser.setOccupation("Developer");
 
         User updatedUser = new User();
         updatedUser.setId(1L);
         updatedUser.setAge(28);
-        updatedUser.setOcupation("Designer");
+        updatedUser.setOccupation("Designer");
 
         when(userRepo.findById(1L)).thenReturn(java.util.Optional.of(existingUser));
 
@@ -109,7 +109,7 @@ public class userServiceTest {
         existingUser.setId(1L);
         existingUser.setName("John Doe");
         existingUser.setAge(30);
-        existingUser.setOcupation("Developer");
+        existingUser.setOccupation("Developer");
 
         when(userRepo.findById(1L)).thenReturn(java.util.Optional.of(existingUser));
         
